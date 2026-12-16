@@ -4,15 +4,15 @@
         {
             "label": "Start local website server",
             "type": "process",
-            "command": "ruby",
+            "command": "python3",
             "args": [
-                "-run",
-                "-e",
-                "httpd",
-                "--",
-                "--bind-address=127.0.0.1",
-                "--port=8080",
-                "${workspaceFolder}/SBAerospace.github.io-main"
+                "-m",
+                "http.server",
+                "8080",
+                "--bind",
+                "127.0.0.1",
+                "--directory",
+                "${workspaceFolder}"
             ],
             "isBackground": true,
             "problemMatcher": {
