@@ -10,7 +10,7 @@
            "name": "Launch Chrome against localhost",
            "preLaunchTask": "Start local website server",
            "url": "http://localhost:8080",
-           "webRoot": "${workspaceFolder}/SBAerospace.github.io-main"
+           "webRoot": "${workspaceFolder}"
         }
     ]
 }
