@@ -36,7 +36,7 @@ function applyTheme(theme)
 })();
 
 // ─── COPYRIGHT YEAR ────────────────────────────────────────
-document.querySelectorAll('#copy-year').forEach(el => { el.textContent = '2025'; });
+document.querySelectorAll('#copy-year').forEach(el => { el.textContent = '2026'; });
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -107,6 +107,21 @@ document.addEventListener('DOMContentLoaded', function () {
         if (target) target.classList.add('active');
       });
     });
+
+    const hash = window.location.hash;
+    if (hash === '#tab-research' || hash === '#tab-research-machine-learning') {
+      const researchTab = document.querySelector('.tab-btn[data-tab="tab-research"]');
+      if (researchTab) researchTab.click();
+
+      if (hash === '#tab-research-machine-learning') {
+        requestAnimationFrame(() => {
+          document.getElementById('machine-learning-research')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        });
+      }
+    }
 
     document.querySelectorAll('[data-tab-link]').forEach(link => {
       link.addEventListener('click', event => {
@@ -213,19 +228,52 @@ document.addEventListener('DOMContentLoaded', function () {
     bars.forEach(bar => { bar.style.width = bar.dataset.pct || '70%'; });
   }, 600);
 
-  // ─── FORMS (mock submit) ──────────────────────────────────
-  ['contactForm', 'sponsorForm'].forEach(id => {
-    const form = document.getElementById(id);
-    if (!form) return;
-    form.addEventListener('submit', e => {
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', e => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      const original = btn.textContent;
-      btn.textContent = 'Sent ✓';
-      btn.disabled = true;
-      setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 3500);
+      const formData = new FormData(contactForm);
+      const subjectLabels = {
+        join: 'I want to join',
+        sponsor: 'Sponsorship inquiry',
+        media: 'Press / media',
+        general: 'General question'
+      };
+      const subject = subjectLabels[formData.get('subject')] || 'Website inquiry';
+      const body = [
+        `Name: ${formData.get('name')}`,
+        `Email: ${formData.get('email')}`,
+        `Topic: ${subject}`,
+        '',
+        'Message:',
+        formData.get('message')
+      ].join('\n');
+      const query = new URLSearchParams({ subject, body });
+
+      window.location.href = `mailto:southbrunswickaerospaceclub@gmail.com?${query}`;
     });
-  });
+  }
+
+  const sponsorForm = document.getElementById('sponsorForm');
+  if (sponsorForm) {
+    sponsorForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const formData = new FormData(sponsorForm);
+      const tier = formData.get('tier') || 'Not selected';
+      const body = [
+        `Name or organization: ${formData.get('name')}`,
+        `Email: ${formData.get('email')}`,
+        `Contribution level: ${tier}`,
+        `Additional information: ${formData.get('notes') || 'None'}`
+      ].join('\n');
+      const query = new URLSearchParams({
+        subject: 'Sponsorship inquiry',
+        body
+      });
+
+      window.location.href = `mailto:southbrunswickaerospaceclub@gmail.com?${query}`;
+    });
+  }
 
   // ─── HERO INTERACTIVE ROCKET ──────────────────────────────
   const hero = document.querySelector('.hero');

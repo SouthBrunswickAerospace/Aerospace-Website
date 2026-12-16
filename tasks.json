@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start local website server",
+            "type": "process",
+            "command": "ruby",
+            "args": [
+                "-run",
+                "-e",
+                "httpd",
+                "--",
+                "--bind-address=127.0.0.1",
+                "--port=8080",
+                "${workspaceFolder}/SBAerospace.github.io-main"
+            ],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "local-static-server",
+                "pattern": {
+                    "regexp": "^(?!)$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^\\[.*\\] INFO  ruby ",
+                    "endsPattern": "^\\[.*\\] INFO  WEBrick::HTTPServer#start: pid=.* port=8080"
+                }
+            }
+        }
+    ]
+}
